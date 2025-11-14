@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Test - LPU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+        <h1 class="text-3xl font-bold mb-6 text-center text-indigo-600">🧪 Form Test Page</h1>
+        
+        <div class="mb-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+            <p class="font-semibold">Testing Configuration:</p>
+            <p class="text-sm mt-2">Pipedream Endpoint: <span id="endpointStatus" class="font-mono text-xs"></span></p>
+            <p class="text-sm mt-1">Status: <span id="configStatus"></span></p>
+        </div>
+
+        <form id="leadForm" class="space-y-4">
+            <div>
+                <label class="block font-semibold mb-2">Full Name *</label>
+                <input type="text" id="fullName" required class="w-full px-4 py-2 border-2 rounded-lg" placeholder="Test User">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Email *</label>
+                <input type="email" id="email" required class="w-full px-4 py-2 border-2 rounded-lg" placeholder="test@example.com">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Phone *</label>
+                <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}" class="w-full px-4 py-2 border-2 rounded-lg" placeholder="9876543210">
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">State *</label>
+                <select id="state" required class="w-full px-4 py-2 border-2 rounded-lg">
+                    <option value="">Select state</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Delhi">Delhi</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Course *</label>
+                <select id="course" required class="w-full px-4 py-2 border-2 rounded-lg">
+                    <option value="">Select course</option>
+                    <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                    <option value="MBA">MBA</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-2">Intake Year *</label>
+                <select id="intakeYear" required class="w-full px-4 py-2 border-2 rounded-lg">
+                    <option value="">Select year</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                </select>
+            </div>
+
+            <div class="flex items-start">
+                <input type="checkbox" id="consent" required class="mt-1 w-5 h-5">
+                <label for="consent" class="ml-3 text-sm">I agree to receive information *</label>
+            </div>
+
+            <button type="submit" class="btn-submit w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700">
+                🚀 Test Submit
+            </button>
+
+            <div id="formMessage" class="text-center p-4 rounded-xl mt-4" style="display: none;"></div>
+        </form>
+
+        <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+            <p class="font-semibold mb-2">✅ What to expect:</p>
+            <ul class="text-sm space-y-1 list-disc list-inside">
+                <li>Fill all fields and click submit</li>
+                <li>You should see a success message</li>
+                <li>Check your Pipedream workflow to see the data</li>
+                <li>Open browser console (F12) to see logs</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Show endpoint status
+        const PIPEDREAM_ENDPOINT = 'https://eoy0gkqyqud39d9.m.pipedream.net';
+        document.getElementById('endpointStatus').textContent = PIPEDREAM_ENDPOINT;
+        document.getElementById('configStatus').innerHTML = 
+            PIPEDREAM_ENDPOINT === 'YOUR_PIPEDREAM_ENDPOINT_URL' 
+            ? '<span class="text-red-600">❌ Not Configured</span>' 
+            : '<span class="text-green-600">✅ Configured</span>';
+    </script>
+</body>
+</html>

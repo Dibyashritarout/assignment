@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "message": "Simple API endpoint working successfully",
+  "timestamp": "2025-11-12T10:30:00Z",
+  "data": {
+    "universities_count": 2,
+    "total_courses": 12,
+    "api_version": "1.0.0"
+  }
+}

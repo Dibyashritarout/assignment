@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Form Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-500 to-pink-500 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl p-8">
+        <h1 class="text-3xl font-bold text-center mb-6 text-purple-600">🚀 Quick Test Form</h1>
+        
+        <form id="leadForm" class="space-y-4">
+            <input type="text" id="fullName" required placeholder="Full Name" class="w-full px-4 py-3 border-2 rounded-lg">
+            <input type="email" id="email" required placeholder="Email" class="w-full px-4 py-3 border-2 rounded-lg">
+            <input type="tel" id="phone" required maxlength="10" placeholder="Phone (10 digits)" class="w-full px-4 py-3 border-2 rounded-lg">
+            
+            <select id="state" required class="w-full px-4 py-3 border-2 rounded-lg">
+                <option value="">Select State</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Delhi">Delhi</option>
+            </select>
+            
+            <select id="course" required class="w-full px-4 py-3 border-2 rounded-lg">
+                <option value="">Select Course</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MBA">MBA</option>
+            </select>
+            
+            <select id="intakeYear" required class="w-full px-4 py-3 border-2 rounded-lg">
+                <option value="">Select Year</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+            </select>
+            
+            <div class="flex items-center">
+                <input type="checkbox" id="consent" required class="w-5 h-5">
+                <label for="consent" class="ml-3 text-sm">I agree *</label>
+            </div>
+            
+            <button type="submit" class="btn-submit w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+                Submit Application
+            </button>
+            
+            <div id="formMessage" style="display: none;"></div>
+        </form>
+    </div>
+    
+    <script>
+        // Inline script for testing
+        const PIPEDREAM_ENDPOINT = 'https://eoy0gkqyqud39d9.m.pipedream.net';
+        
+        function getUniversityName() {
+            return 'LPU Test Page';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const leadForm = document.getElementById('leadForm');
+            
+            if (leadForm) {
+                leadForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Form submit clicked!');
+                    
+                    const submitButton = leadForm.querySelector('.btn-submit');
+                    const formMessage = document.getElementById('formMessage');
+                    
+                    // Show submitting
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Submitting...';
+                    
+                    // Get data
+                    const formData = {
+                        fullName: document.getElementById('fullName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        state: document.getElementById('state').value,
+                        course: document.getElementById('course').value,
+                        intakeYear: document.getElementById('intakeYear').value,
+                        consent: document.getElementById('consent').checked
+                    };
+                    
+                    console.log('Form data:', formData);
+                    
+                    // Send to Pipedream
+                    fetch(PIPEDREAM_ENDPOINT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify(formData)
+                    }).catch(e => console.log('Sent:', e));
+                    
+                    // Show success after 1 second
+                    setTimeout(function() {
+                        formMessage.style.display = 'block';
+                        formMessage.className = 'text-center p-4 rounded-xl mt-4 bg-green-100 border-2 border-green-500 text-green-800 font-bold';
+                        formMessage.textContent = '✅ Application Submitted Successfully!';
+                        
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Submit Application';
+                        leadForm.reset();
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

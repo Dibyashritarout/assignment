@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipedream Setup Status</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🔧 Pipedream Setup Status</h1>
+            <p class="text-gray-600">Check if your Pipedream integration is configured</p>
+        </div>
+
+        <div id="status" class="space-y-4">
+            <div class="flex items-center justify-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            </div>
+            <p class="text-center text-gray-600">Checking configuration...</p>
+        </div>
+
+        <div id="instructions" class="mt-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📝 Quick Setup (3 minutes)</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4">
+                    <h3 class="font-bold text-lg mb-2">Step 1: Create Pipedream Account</h3>
+                    <p class="mb-2">Go to <a href="https://pipedream.com" target="_blank" class="text-indigo-600 underline">pipedream.com</a> and sign up (free, no credit card)</p>
+                </div>
+
+                <div class="bg-purple-50 border-l-4 border-purple-600 p-4">
+                    <h3 class="font-bold text-lg mb-2">Step 2: Create Workflow</h3>
+                    <ul class="list-disc ml-6 space-y-1">
+                        <li>Click "New Workflow"</li>
+                        <li>Add trigger: Search "HTTP" → Select "HTTP / Webhook"</li>
+                        <li>Choose method: <strong>POST</strong></li>
+                        <li>Copy your endpoint URL (looks like: <code class="bg-gray-200 px-2 py-1 rounded">https://eo123abc.m.pipedream.net</code>)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-pink-50 border-l-4 border-pink-600 p-4">
+                    <h3 class="font-bold text-lg mb-2">Step 3: Add Action</h3>
+                    <p class="mb-2">Choose where to send leads:</p>
+                    <ul class="list-disc ml-6 space-y-1">
+                        <li><strong>Email:</strong> Search "Email" → Send to your inbox</li>
+                        <li><strong>Google Sheets:</strong> Search "Google Sheets" → Add to spreadsheet</li>
+                        <li><strong>Slack:</strong> Search "Slack" → Post to channel</li>
+                    </ul>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-600 p-4">
+                    <h3 class="font-bold text-lg mb-2">Step 4: Deploy & Configure</h3>
+                    <ol class="list-decimal ml-6 space-y-1">
+                        <li>Click <strong>"Deploy"</strong> button in Pipedream</li>
+                        <li>Open <code class="bg-gray-200 px-2 py-1 rounded">script.js</code> in this project</li>
+                        <li>Line 2: Replace <code class="bg-gray-200 px-2 py-1 rounded">'YOUR_PIPEDREAM_ENDPOINT_URL'</code> with your actual URL</li>
+                        <li>Save the file and refresh this page</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center">
+                <a href="index.html" class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition">
+                    ← Back to Homepage
+                </a>
+            </div>
+        </div>
+
+        <div id="success" class="hidden">
+            <div class="text-center">
+                <div class="text-6xl mb-4">✅</div>
+                <h2 class="text-3xl font-bold text-green-600 mb-2">Pipedream Configured!</h2>
+                <p class="text-gray-600 mb-4">Your form submissions will be sent to:</p>
+                <code id="endpoint" class="bg-green-50 text-green-700 px-4 py-2 rounded-lg block mb-6"></code>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                    <h3 class="font-bold text-lg mb-2">✨ Next Steps:</h3>
+                    <ul class="text-left space-y-2">
+                        <li>✅ Test the form on LPU or Stanford pages</li>
+                        <li>✅ Check Pipedream dashboard for incoming data</li>
+                        <li>✅ Verify emails/sheets are receiving leads</li>
+                        <li>✅ Deploy your site (Netlify, Vercel, etc.)</li>
+                    </ul>
+                </div>
+
+                <a href="index.html" class="inline-block bg-gradient-to-r from-green-600 to-emerald-600 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition">
+                    Go to Homepage →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        setTimeout(() => {
+            const statusDiv = document.getElementById('status');
+            const instructionsDiv = document.getElementById('instructions');
+            const successDiv = document.getElementById('success');
+            const endpointCode = document.getElementById('endpoint');
+
+            if (PIPEDREAM_ENDPOINT === 'YOUR_PIPEDREAM_ENDPOINT_URL') {
+                // Not configured
+                statusDiv.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">⚠️</div>
+                        <h2 class="text-2xl font-bold text-yellow-600 mb-2">Pipedream Not Configured</h2>
+                        <p class="text-gray-600">Forms are in demo mode - follow the instructions below to enable real submissions</p>
+                    </div>
+                `;
+                instructionsDiv.classList.remove('hidden');
+            } else {
+                // Configured!
+                statusDiv.classList.add('hidden');
+                successDiv.classList.remove('hidden');
+                endpointCode.textContent = PIPEDREAM_ENDPOINT;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

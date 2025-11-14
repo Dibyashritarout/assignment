@@ -1,0 +1,230 @@
+{
+  "status": "success",
+  "message": "Universities data retrieved successfully",
+  "timestamp": "2025-11-12T10:30:00Z",
+  "total_universities": 2,
+  "universities": [
+    {
+      "id": 1,
+      "name": "MIT University",
+      "full_name": "Massachusetts Institute of Technology",
+      "established": 1861,
+      "location": {
+        "city": "Cambridge",
+        "state": "Massachusetts",
+        "country": "USA"
+      },
+      "ranking": {
+        "global": 1,
+        "national": 1
+      },
+      "stats": {
+        "total_students": 11000,
+        "faculty_count": 1000,
+        "programs_offered": 50
+      },
+      "courses": [
+        {
+          "name": "Computer Science Engineering",
+          "duration": "4 Years",
+          "fees": {
+            "tuition": "₹12,00,000 - ₹15,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹14,50,000 - ₹17,50,000"
+          },
+          "eligibility": "12th with 75% in PCM",
+          "seats": 120
+        },
+        {
+          "name": "Electrical Engineering",
+          "duration": "4 Years",
+          "fees": {
+            "tuition": "₹10,00,000 - ₹12,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹12,50,000 - ₹14,50,000"
+          },
+          "eligibility": "12th with 75% in PCM",
+          "seats": 100
+        },
+        {
+          "name": "Mechanical Engineering",
+          "duration": "4 Years",
+          "fees": {
+            "tuition": "₹10,00,000 - ₹12,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹12,50,000 - ₹14,50,000"
+          },
+          "eligibility": "12th with 75% in PCM",
+          "seats": 100
+        },
+        {
+          "name": "MBA",
+          "duration": "2 Years",
+          "fees": {
+            "tuition": "₹20,00,000 - ₹25,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹22,75,000 - ₹27,75,000"
+          },
+          "eligibility": "Graduate with 60%",
+          "seats": 200
+        },
+        {
+          "name": "Biotechnology",
+          "duration": "4 Years",
+          "fees": {
+            "tuition": "₹11,00,000 - ₹13,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹13,50,000 - ₹15,50,000"
+          },
+          "eligibility": "12th with 75% in PCB",
+          "seats": 60
+        },
+        {
+          "name": "Data Science",
+          "duration": "2 Years",
+          "fees": {
+            "tuition": "₹15,00,000 - ₹18,00,000",
+            "hostel": "₹2,00,000 per year",
+            "total": "₹17,60,000 - ₹20,60,000"
+          },
+          "eligibility": "Graduate in any stream",
+          "seats": 80
+        }
+      ],
+      "placements": {
+        "rate": "98%",
+        "highest_package": "₹45 LPA",
+        "average_package": "₹18 LPA",
+        "top_recruiters": [
+          "Google",
+          "Microsoft",
+          "Amazon",
+          "Apple",
+          "Meta",
+          "IBM",
+          "Tesla",
+          "Netflix"
+        ]
+      },
+      "facilities": [
+        "State-of-the-art Research Labs",
+        "Digital Library",
+        "Sports Complex",
+        "Modern Hostels",
+        "Multi-cuisine Cafeteria",
+        "Transport Services"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Stanford University",
+      "full_name": "Leland Stanford Junior University",
+      "established": 1885,
+      "location": {
+        "city": "Stanford",
+        "state": "California",
+        "country": "USA"
+      },
+      "ranking": {
+        "global": 2,
+        "national": 2
+      },
+      "stats": {
+        "total_students": 17000,
+        "faculty_count": 2200,
+        "programs_offered": 65
+      },
+      "courses": [
+        {
+          "name": "Artificial Intelligence",
+          "duration": "2 Years",
+          "fees": {
+            "tuition": "₹25,00,000 - ₹30,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹29,00,000 - ₹34,00,000"
+          },
+          "eligibility": "Graduate in CS/IT",
+          "seats": 100
+        },
+        {
+          "name": "Computer Science",
+          "duration": "4 Years",
+          "fees": {
+            "tuition": "₹18,00,000 - ₹22,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹21,80,000 - ₹25,80,000"
+          },
+          "eligibility": "12th with 80% in PCM",
+          "seats": 150
+        },
+        {
+          "name": "Medical Sciences",
+          "duration": "5 Years",
+          "fees": {
+            "tuition": "₹30,00,000 - ₹35,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹34,20,000 - ₹39,20,000"
+          },
+          "eligibility": "12th with 85% in PCB",
+          "seats": 80
+        },
+        {
+          "name": "Business Administration",
+          "duration": "2 Years",
+          "fees": {
+            "tuition": "₹35,00,000 - ₹40,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹39,50,000 - ₹44,50,000"
+          },
+          "eligibility": "Graduate with 65%",
+          "seats": 300
+        },
+        {
+          "name": "Law",
+          "duration": "3 Years",
+          "fees": {
+            "tuition": "₹25,00,000 - ₹28,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹29,00,000 - ₹32,00,000"
+          },
+          "eligibility": "Graduate in any stream",
+          "seats": 120
+        },
+        {
+          "name": "Design Innovation",
+          "duration": "2 Years",
+          "fees": {
+            "tuition": "₹20,00,000 - ₹24,00,000",
+            "hostel": "₹3,00,000 per year",
+            "total": "₹23,90,000 - ₹27,90,000"
+          },
+          "eligibility": "Graduate in any stream",
+          "seats": 70
+        }
+      ],
+      "placements": {
+        "rate": "99%",
+        "highest_package": "₹80 LPA",
+        "average_package": "₹35 LPA",
+        "top_recruiters": [
+          "Apple",
+          "Tesla",
+          "Google",
+          "SpaceX",
+          "Meta",
+          "LinkedIn",
+          "Airbnb",
+          "Uber"
+        ]
+      },
+      "facilities": [
+        "Innovation Labs",
+        "Green Library",
+        "Athletics Complex",
+        "Student Housing",
+        "Arts Center",
+        "Beautiful Campus Grounds"
+      ]
+    }
+  ]
+}

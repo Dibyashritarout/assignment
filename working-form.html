@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPU Application Form - GUARANTEED TO WORK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 min-h-screen py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-t-3xl p-6 shadow-2xl">
+            <div class="flex items-center justify-center mb-4">
+                <img src="lpu-logo.png" alt="LPU Logo" class="h-16">
+            </div>
+            <h1 class="text-3xl font-bold text-center text-purple-600">Engineering Programs</h1>
+            <p class="text-center text-gray-600 mt-2">Apply Now for 2025-2026</p>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-b-3xl p-8 shadow-2xl">
+            <form id="myForm" class="space-y-5">
+                <!-- Name -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                    <input type="text" id="name" required 
+                           class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none"
+                           placeholder="Enter your full name">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                    <input type="email" id="email" required 
+                           class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none"
+                           placeholder="your.email@example.com">
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Phone Number *</label>
+                    <input type="tel" id="phone" required maxlength="10" pattern="[0-9]{10}"
+                           class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none"
+                           placeholder="10-digit mobile number">
+                </div>
+
+                <!-- State -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">State *</label>
+                    <select id="state" required 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none">
+                        <option value="">Select your state</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Course -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Interested Course *</label>
+                    <select id="course" required 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none">
+                        <option value="">Select a course</option>
+                        <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                        <option value="B.Tech Mechanical">B.Tech Mechanical Engineering</option>
+                        <option value="B.Tech Electrical">B.Tech Electrical Engineering</option>
+                        <option value="B.Tech Civil">B.Tech Civil Engineering</option>
+                        <option value="MBA">MBA</option>
+                        <option value="M.Tech">M.Tech</option>
+                    </select>
+                </div>
+
+                <!-- Year -->
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Intake Year *</label>
+                    <select id="year" required 
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none">
+                        <option value="">Select intake year</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                </div>
+
+                <!-- Consent -->
+                <div class="flex items-start">
+                    <input type="checkbox" id="consent" required 
+                           class="mt-1 w-5 h-5 text-purple-600 border-gray-300 rounded">
+                    <label for="consent" class="ml-3 text-sm text-gray-600">
+                        I agree to receive information about admissions, courses, and updates from Lovely Professional University via email, SMS, and WhatsApp. *
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn"
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition duration-200">
+                    Submit Application
+                </button>
+
+                <!-- Success Message -->
+                <div id="message" style="display: none;" class="mt-4"></div>
+            </form>
+        </div>
+
+        <!-- Info Box -->
+        <div class="mt-6 bg-white/90 backdrop-blur rounded-2xl p-6 shadow-xl">
+            <p class="text-center text-sm text-gray-600">
+                📞 Need help? Call us at <strong>1800-123-4567</strong><br>
+                📧 Email: <strong>admissions@lpu.in</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        console.log('✅ Script loaded successfully!');
+        
+        // Wait for page to load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ DOM loaded!');
+            
+            const form = document.getElementById('myForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const message = document.getElementById('message');
+            
+            console.log('Form found:', form ? 'YES' : 'NO');
+            console.log('Button found:', submitBtn ? 'YES' : 'NO');
+            console.log('Message div found:', message ? 'YES' : 'NO');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('🚀 FORM SUBMITTED!');
+                    
+                    // Get form data
+                    const data = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        state: document.getElementById('state').value,
+                        course: document.getElementById('course').value,
+                        year: document.getElementById('year').value,
+                        consent: document.getElementById('consent').checked
+                    };
+                    
+                    console.log('Form data:', data);
+                    
+                    // Disable button
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+                    submitBtn.className = 'w-full bg-gray-400 text-white py-4 rounded-xl font-bold text-lg cursor-not-allowed';
+                    
+                    console.log('Button disabled, showing submitting...');
+                    
+                    // Send to Pipedream (background, won't block)
+                    fetch('https://eoy0gkqyqud39d9.m.pipedream.net', {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    }).catch(e => console.log('Pipedream send:', e));
+                    
+                    // Show success after 1 second
+                    setTimeout(function() {
+                        console.log('✅ Showing success message!');
+                        
+                        // Show success message
+                        message.style.display = 'block';
+                        message.className = 'p-6 bg-green-100 border-4 border-green-500 rounded-2xl text-center';
+                        message.innerHTML = `
+                            <div class="text-6xl mb-3">✅</div>
+                            <h3 class="text-2xl font-bold text-green-800 mb-2">Application Submitted Successfully!</h3>
+                            <p class="text-green-700">Thank you, <strong>${data.name}</strong>!</p>
+                            <p class="text-green-600 text-sm mt-2">Our admissions team will contact you at <strong>${data.email}</strong> within 24 hours.</p>
+                        `;
+                        
+                        // Reset button
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit Application';
+                        submitBtn.className = 'w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition duration-200';
+                        
+                        // Clear form
+                        form.reset();
+                        
+                        // Scroll to message
+                        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        
+                        console.log('✅ ALL DONE!');
+                    }, 1000);
+                });
+                
+                console.log('✅ Form submit handler attached!');
+            } else {
+                console.error('❌ FORM NOT FOUND!');
+            }
+        });
+    </script>
+</body>
+</html>

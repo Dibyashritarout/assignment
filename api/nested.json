@@ -1,0 +1,84 @@
+{
+  "status": "success",
+  "message": "Nested JSON API endpoint",
+  "timestamp": "2025-11-12T10:30:00Z",
+  "data": {
+    "admissions": {
+      "open": true,
+      "deadline": "2025-12-31",
+      "intake_years": [2025, 2026, 2027],
+      "application_process": {
+        "steps": [
+          {
+            "step": 1,
+            "title": "Fill Application Form",
+            "description": "Complete the online application with all required details"
+          },
+          {
+            "step": 2,
+            "title": "Document Verification",
+            "description": "Submit necessary documents for verification"
+          },
+          {
+            "step": 3,
+            "title": "Entrance Test/Interview",
+            "description": "Appear for entrance test or interview as applicable"
+          },
+          {
+            "step": 4,
+            "title": "Admission Confirmation",
+            "description": "Pay fees and confirm admission"
+          }
+        ]
+      }
+    },
+    "statistics": {
+      "placement": {
+        "rate": "98.5%",
+        "highest_package": "₹80 LPA",
+        "average_package": "₹25 LPA",
+        "top_recruiters": [
+          "Google",
+          "Microsoft",
+          "Amazon",
+          "Apple",
+          "Meta",
+          "Tesla"
+        ]
+      },
+      "faculty": {
+        "total": 3200,
+        "phd_holders": 2800,
+        "international": 450,
+        "student_faculty_ratio": "12:1"
+      },
+      "infrastructure": {
+        "campus_area": "8,180 acres",
+        "libraries": 20,
+        "research_labs": 150,
+        "sports_facilities": 36,
+        "hostels": 85
+      }
+    },
+    "scholarships": {
+      "available": true,
+      "types": [
+        {
+          "name": "Merit-based Scholarship",
+          "criteria": "Top 10% in entrance exam",
+          "coverage": "50-100% tuition fee waiver"
+        },
+        {
+          "name": "Need-based Scholarship",
+          "criteria": "Family income below threshold",
+          "coverage": "25-75% tuition fee waiver"
+        },
+        {
+          "name": "Sports Scholarship",
+          "criteria": "State/National level athletes",
+          "coverage": "25-50% tuition fee waiver"
+        }
+      ]
+    }
+  }
+}
