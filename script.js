@@ -1,8 +1,8 @@
 // Configuration
-const PIPEDREAM_ENDPOINT = 'https://eoy0gkqyqud39d9.m.pipedream.net';
+const PIPEDREAM_ENDPOINT = 'https://eonxovhfp5pkm38.m.pipedream.net';
 
 // Check if Pipedream is configured
-if (PIPEDREAM_ENDPOINT === 'YOUR_PIPEDREAM_ENDPOINT_URL') {
+if (PIPEDREAM_ENDPOINT === 'https://eonxovhfp5pkm38.m.pipedream.net') {
     console.warn(`
 ╔═══════════════════════════════════════════════════════════════╗
 ║                                                               ║

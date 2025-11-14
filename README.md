@@ -197,6 +197,200 @@ When a user submits the form, this data is sent to Pipedream:
 - Check browser console (F12) for errors
 - Verify Pipedream workflow is deployed
 
+---
+
+## 🚀 Deployment Guide
+
+### Option 1: GitHub Pages (Recommended - FREE with SSL)
+
+1. **Push code to GitHub:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+   git push -u origin main
+   ```
+
+2. **Enable GitHub Pages:**
+   - Go to repository Settings
+   - Scroll to "Pages" section
+   - Source: Deploy from branch `main` 
+   - Folder: `/ (root)`
+   - Click Save
+
+3. **Your site will be live at:**
+   ```
+   https://YOUR_USERNAME.github.io/YOUR_REPO/
+   ```
+   ✅ **Free SSL automatically enabled!**
+
+### Option 2: Netlify (Easy Drag & Drop - FREE with SSL)
+
+1. **Go to** [netlify.com](https://netlify.com) and sign up (free)
+2. **Drag your entire project folder** to the deployment area
+3. **Site is live instantly** with custom domain
+4. **Auto SSL enabled** - https://your-site-name.netlify.app
+
+**OR via Git:**
+```bash
+# Connect your GitHub repo in Netlify dashboard
+# It will auto-deploy on every push
+```
+
+### Option 3: Vercel (Instant Deploy - FREE with SSL)
+
+1. **Install Vercel CLI:**
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Deploy:**
+   ```bash
+   cd your-project-folder
+   vercel
+   ```
+
+3. **Follow prompts** - Done! Live with SSL in seconds
+   ```
+   https://your-project.vercel.app
+   ```
+
+**OR via Dashboard:**
+- Go to [vercel.com](https://vercel.com)
+- Import GitHub repository
+- Click Deploy
+
+### Option 4: Render (Static Site - FREE)
+
+1. Go to [render.com](https://render.com) and sign up
+2. Click "New +" → "Static Site"
+3. Connect GitHub repository
+4. Build command: Leave empty (static HTML)
+5. Publish directory: `.` (root)
+6. Click "Create Static Site"
+
+✅ **All options provide FREE SSL automatically!**
+
+---
+
+## 📦 What to Submit
+
+1. **Live URL** (from any hosting above)
+2. **Google Drive Link** containing:
+   ```
+   📁 Your Folder/
+   ├── index.html
+   ├── university1.html
+   ├── university2.html
+   ├── thank-you.html
+   ├── script.js
+   ├── README.md
+   ├── api/
+   │   ├── simple.json
+   │   ├── nested.json
+   │   └── universities.json
+   └── (all other files)
+   ```
+
+### Creating Drive Link:
+1. Upload entire project folder to Google Drive
+2. Right-click folder → Share → Anyone with link can view
+3. Copy link and submit
+
+---
+
+## 🧪 Testing Before Submission
+
+### Test Checklist:
+- [ ] Both university pages load correctly
+- [ ] Forms validate all fields
+- [ ] Phone accepts only 10 digits
+- [ ] Email format is validated
+- [ ] Forms submit without page refresh
+- [ ] Thank you page shows after submission
+- [ ] All 3 APIs return JSON data
+- [ ] Responsive on mobile (use Chrome DevTools)
+- [ ] Responsive on tablet
+- [ ] Responsive on desktop
+- [ ] Pipedream receives form data
+- [ ] SSL (https://) is working on live site
+
+### Test on Multiple Devices:
+```
+Chrome DevTools → Toggle Device Toolbar (Ctrl+Shift+M)
+Test: iPhone SE, iPad, Desktop
+```
+
+---
+
+## 📚 Project Structure
+
+```
+📂 Assignment/
+├── 📄 index.html          # Main landing page with links to both universities
+├── 📄 university1.html    # LPU Engineering Landing Page
+├── 📄 university2.html    # Amity University Landing Page
+├── 📄 thank-you.html      # Form submission success page
+├── 📄 script.js           # JavaScript for forms & modals
+├── 📄 README.md           # Project documentation
+└── 📁 api/
+    ├── 📄 simple.json     # Simple API endpoint
+    ├── 📄 nested.json     # Nested JSON API
+    └── 📄 universities.json # Complete universities data
+```
+
+---
+
+## 🎓 Assignment Requirement Checklist
+
+### Landing Pages ✅
+- [x] Two separate university pages (LPU & Amity)
+- [x] University information (Overview, Courses, Fees, Placements, Facilities)
+- [x] Multiple CTAs per page
+- [x] Professional design with gradients and animations
+
+### Lead Forms ✅
+- [x] Full Name field
+- [x] Email field with validation
+- [x] Phone field (10-digit India validation)
+- [x] State dropdown
+- [x] Course dropdown
+- [x] Intake Year selector
+- [x] Consent checkbox (required)
+- [x] Submit without page refresh
+- [x] Success/error messages
+
+### Pipedream Integration ✅
+- [x] Form data sent to Pipedream endpoint
+- [x] Configured with no-cors mode
+- [x] Real-time submission tracking
+- [x] Easy setup guide included
+
+### APIs ✅
+- [x] Simple JSON endpoint (`/api/simple.json`)
+- [x] Nested JSON endpoint (`/api/nested.json`)
+- [x] Universities data API (`/api/universities.json`)
+- [x] All return valid JSON format
+
+### Responsive Design ✅
+- [x] Mobile responsive (< 768px)
+- [x] Tablet responsive (768px - 1024px)
+- [x] Desktop responsive (> 1024px)
+- [x] Touch-friendly buttons and forms
+- [x] Hamburger menu for mobile
+
+### Deployment ✅
+- [x] Free hosting compatible
+- [x] SSL ready (https)
+- [x] No backend required
+- [x] Static file hosting
+
+---
+
+## 🔧 Troubleshooting
+
 **Pipedream not receiving data?**
 - Go to Pipedream → Your workflow → Events tab
 - You should see incoming requests
